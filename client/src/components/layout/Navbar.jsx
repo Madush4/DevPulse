@@ -12,7 +12,7 @@ function Navbar({ showSync = false, cachedAt, onRefresh }) {
     const diffMinutes = Math.floor((now - cachedTime) / (1000 * 60));
 
     if (diffMinutes < 1) return "synced just now";
-    return `syned ${diffMinutes} min ago`;
+    return `synced ${diffMinutes} min ago`;
   }
 
   return (

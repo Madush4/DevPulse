@@ -1,52 +1,20 @@
-import React from "react";
+import { Card } from "../charts/Charts";
 
-function AiSummaryCard({ ai }) {
-  if (!ai) return (
-    <div className="bg-slate-800 rounded-lg flex flex-col space-y-4 p-3">
-      <h2 className="text-white font-semibold">AI Developer Summary</h2>
-      <div className="bg-slate-700 px-3 py-2 rounded-lg">
-        <p className="text-white">
-          AI summary is not available yet. Refresh the profile to generate
-          insights.
-        </p>
-      </div>
-    </div>
-  );
+export default function AiSummaryCard({ ai }) {
+  if (!ai) return <Card title="AI developer summary"><p className="text-sm text-gray-400">No summary yet. Refresh the profile to generate one.</p></Card>;
   return (
-    <div className="bg-slate-800 rounded-lg flex flex-col space-y-4 p-3">
-      <h2 className="text-white font-semibold">AI Developer Summary</h2>
-      <div className="bg-slate-700 px-3 py-2 rounde-lg">
-        <p className="text-white">
-          {ai.summary_text || ai.summary || "Error while generating summary"}
-        </p>
+    <Card title="AI developer summary">
+      <p className="text-sm leading-relaxed text-gray-300">{ai.summary_text || ai.summary || "The summary couldn’t be generated."}</p>
+      <div className="mt-4 grid gap-4 sm:grid-cols-2">
+        {[["Strengths", ai.strengths], ["To improve", ai.improvements]].map(([title, list]) => (
+          <div key={title} className="rounded-xl border border-line bg-canvas p-4">
+            <h3 className="text-sm font-semibold text-emerald-400">{title}</h3>
+            <ul className="mt-2 list-disc space-y-1 pl-4 text-sm text-gray-300">
+              {list?.length ? list.map((x, i) => <li key={i}>{x}</li>) : <li>None listed</li>}
+            </ul>
+          </div>
+        ))}
       </div>
-      <div className="flex justify-between px-4 py-2">
-        <div className="bg-slate-700 rounded-lg shadow-md">
-          <ul>
-            {(ai.strengths || []).length > 0 ? (
-              ai.strengths.map((strengths, index) => (
-                <li key={index}>{strengths}</li>
-              ))
-            ) : (
-              <li>No Strenghths</li>
-            )}
-          </ul>
-        </div>
-
-        <div className="bg-slate-700 rounded-lg shadow-md">
-          <ul>
-            {(ai.improvements || []).length > 0 ? (
-              ai.improvements.map((improvements, index) => (
-                <li key={index}>{improvements}</li>
-              ))
-            ) : (
-              <li>No Improvements</li>
-            )}
-          </ul>
-        </div>
-      </div>
-    </div>
+    </Card>
   );
 }
-
-export default AiSummaryCard;
