@@ -41,41 +41,81 @@ function Report({ data, insights }) {
 
 function Profile() {
   const { username } = useParams();
+
   const { data, loading, error } = useProfile(username);
   const insights = useInsights(username);
+
+  const { data, loading, error, refreshing, reLoadProfile } =
+    useProfile(username);
+
 
   if (loading) {
     return <Spinner username={username} />;
   }
 
+  
+
+
   if (error) {
-      if(error.status === 404){
-        return(
-            <NotFound username={username}/>
-        )
-      }
-      return(
-        <ErrorMessage error={error} username={username} />
-      )
+    if (error.status === 404) {
+      return <NotFound username={username} />;
+    }
+    return <ErrorMessage error={error} username={username} />;
   }
 
   const refresh = () => refreshProfile(username).then(() => window.location.reload()).catch((e) => console.error(e));
 
-
-
   return (
     <div className="min-h-screen bg-canvas text-white">
       <Navbar
+
         showSync={true}
         cachedAt={data.user.cached_at}
+
         onRefresh={refresh}
+
+        onRefresh={() => reLoadProfile()}
+        refreshing={refreshing}
+
       />
 
       <main className="mx-auto max-w-6xl space-y-6 px-6 py-8">
         <ProfileHeader user={data.user} />
+
         {insights.data ? <Report data={data} insights={insights.data} /> : (
           <p className="text-gray-400">{insights.error || "Loading GitHub activity…"}</p>
         )}
+
+        <AiSummaryCard ai={data.ai} />
+
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+          <StatCard
+            label="Total Commits"
+            value={data.stats.total_commits}
+            sub="this year"
+          />
+
+          <StatCard
+            label="Current Streak"
+            value={`${data.stats.current_streak}d`}
+            sub="active streak"
+          />
+
+          <StatCard
+            label="Longest Streak"
+            value={`${data.stats.longest_streak}d`}
+            sub="all time"
+          />
+
+          <StatCard
+            label="Top Language"
+            value={data.languages[0]?.language || "N/A"}
+            sub="by bytes"
+          />
+        </div>
+
+        <TopRepos repos={data.repos} />
+
       </main>
 
       <Footer />
