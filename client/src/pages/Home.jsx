@@ -5,23 +5,23 @@ import SearchBar from "../components/ui/SearchBar";
 
 function Home() {
   return (
-    <div className="flex min-h-screen flex-col bg-slate-950 text-white">
+    <div className="flex min-h-screen flex-col bg-canvas text-white">
       <Navbar showSync={false} />
 
       <main className="relative flex flex-1 flex-col overflow-hidden">
         {/* Background glow */}
-        <div className="pointer-events-none absolute left-1/2 top-20 h-72 w-72 -translate-x-1/2 rounded-full bg-blue-500/20 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-20 right-10 h-72 w-72 rounded-full bg-indigo-500/10 blur-3xl" />
+        <div className="pointer-events-none absolute left-1/2 top-20 h-72 w-72 -translate-x-1/2 rounded-full bg-emerald-500/20 blur-3xl" />
+        <div className="pointer-events-none absolute bottom-20 right-10 h-72 w-72 rounded-full bg-emerald-500/10 blur-3xl" />
 
         {/* Hero section */}
         <section className="relative mx-auto flex w-full max-w-6xl flex-1 flex-col items-center justify-center px-6 py-20 text-center">
-          <span className="rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-blue-300">
+          <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-emerald-300">
             For Dedicated Developers
           </span>
 
           <h1 className="mt-6 max-w-4xl text-4xl font-bold leading-tight tracking-tight text-white md:text-6xl">
             Understand Any Developer{" "}
-            <span className="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-emerald-400 to-emerald-400 bg-clip-text text-transparent">
               At a Glance
             </span>
           </h1>
@@ -32,7 +32,7 @@ function Home() {
             insights.
           </p>
 
-          <div className="mt-8 w-full max-w-xl rounded-2xl border border-white/10 bg-white/5 p-2 shadow-2xl shadow-blue-950/30 backdrop-blur">
+          <div className="mt-8 w-full max-w-xl rounded-2xl border border-white/10 bg-white/5 p-2 shadow-2xl shadow-emerald-950/30 backdrop-blur">
             <SearchBar />
           </div>
 
@@ -54,7 +54,7 @@ function Home() {
 
         {/* Feature cards */}
         <section className="relative mx-auto grid w-full max-w-6xl grid-cols-1 gap-4 px-6 pb-16 md:grid-cols-3">
-          <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-6">
+          <div className="rounded-2xl border border-white/10 bg-surface p-6">
             <h3 className="text-sm font-semibold text-white">
               Activity Insights
             </h3>
@@ -64,7 +64,7 @@ function Home() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-6">
+          <div className="rounded-2xl border border-white/10 bg-surface p-6">
             <h3 className="text-sm font-semibold text-white">
               Repository Overview
             </h3>
@@ -74,7 +74,7 @@ function Home() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-6">
+          <div className="rounded-2xl border border-white/10 bg-surface p-6">
             <h3 className="text-sm font-semibold text-white">
               Developer Profile
             </h3>

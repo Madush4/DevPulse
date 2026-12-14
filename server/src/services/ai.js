@@ -37,7 +37,11 @@ DEVELOPER DATA:
 - Location: ${profile.user.location || "Not provided"}
 - Followers: ${profile.user.followers}
 - Public repos: ${profile.user.public_repos}
+
+- Total GitHub contributions (past year): ${profile.stats.total_commits}
+
 - Total commits: ${profile.stats.total_commits}
+
 - Current streak: ${profile.stats.current_streak} days
 - Longest streak: ${profile.stats.longest_streak} days
 - Top languages: ${topLanguages || "Not available"}

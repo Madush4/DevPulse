@@ -4,7 +4,7 @@ import { SiGooglegemini, SiSqlite, SiTailwindcss } from "react-icons/si";
 
 function Footer() {
   return (
-    <footer className="bg-slate-950/50 border-t border-white/10 ">
+    <footer className="bg-canvas/50 border-t border-white/10 ">
       <div className="flex justify-around px-4 py-2">
         <section>
           <h4 className="text-white font-semibold text-md">⚡ devPulse</h4>
@@ -71,7 +71,7 @@ function Footer() {
         >
           <FaLinkedin
             size={20}
-            className="text-blue-400 hover:text-white transition-colors"
+            className="text-emerald-400 hover:text-white transition-colors"
           />
         </a>
         <FaNodeJs
@@ -80,12 +80,12 @@ function Footer() {
         />
         <FaReact
           size={20}
-          className="text-blue-400 hover:text-white transition-colors"
+          className="text-emerald-400 hover:text-white transition-colors"
         />
 
         <SiSqlite
           size={20}
-          className="text-blue-300 hover:text-white transition-colors"
+          className="text-emerald-300 hover:text-white transition-colors"
         />
         <SiTailwindcss
           size={20}
@@ -93,7 +93,7 @@ function Footer() {
         />
         <SiGooglegemini
           size={20}
-          className="text-blue-300 hover:text-white transition-colors"
+          className="text-emerald-300 hover:text-white transition-colors"
         />
       </section>
 

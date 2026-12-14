@@ -19,8 +19,8 @@ function ErrorMessage({ username, error }) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-950 flex items-center justify-center px-4">
-      <div className="max-w-md rounded-2xl border border-white/10 bg-slate-900/70 p-8 text-center">
+    <div className="min-h-screen bg-canvas flex items-center justify-center px-4">
+      <div className="max-w-md rounded-2xl border border-white/10 bg-surface p-8 text-center">
         <h1 className="text-2xl font-bold text-white">{title}</h1>
         <p className="mt-3 text-sm text-gray-400">{message}</p>
 
@@ -31,7 +31,7 @@ function ErrorMessage({ username, error }) {
         )}
 
         <button
-          className="mt-6 rounded-full bg-blue-600 px-5 py-2 text-sm font-semibold text-white hover:bg-blue-500"
+          className="mt-6 rounded-full bg-emerald-500 text-canvas px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-500 text-canvas"
           onClick={() => navigate("/")}
         >Back to search</button>
       </div>

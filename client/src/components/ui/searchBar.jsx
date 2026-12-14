@@ -1,15 +1,18 @@
-import React from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
-function SearchBar() {
+export default function SearchBar() {
+  const [name, setName] = useState("");
+  const navigate = useNavigate();
+  const submit = (e) => {
+    e.preventDefault();
+    if (name.trim()) navigate(`/u/${encodeURIComponent(name.trim())}`);
+  };
   return (
-    <div className="w-full  flex gap-4 justify-between px-2 py-1">
-      <input
-        className="w-full flex-1 rounded-xl border border-white/10 bg-slate-900/70 px-5 py-3 text-sm text-white placeholder:text-gray-500 outline-none transition-all duration-200 focus:border-blue-500/60 focus:ring-2 focus:ring-blue-500/20"
-        placeholder="Enter GitHub username"
-      />
-      <button className="px-6 bg-slate-900/80 rounded-xl hover:ring-blue-700 ring hover:bg-slate-900 cursor-pointer transition-all">Sync</button>
-    </div>
+    <form onSubmit={submit} className="flex w-full gap-2">
+      <input value={name} onChange={(e) => setName(e.target.value)} aria-label="GitHub username" placeholder="Enter GitHub username"
+        className="min-w-0 flex-1 rounded-xl border border-line bg-canvas px-5 py-3 text-sm outline-none focus:border-emerald-500" />
+      <button className="cursor-pointer rounded-xl bg-emerald-500 px-6 font-semibold text-canvas hover:bg-emerald-400">Sync</button>
+    </form>
   );
 }
-
-export default SearchBar;

@@ -5,6 +5,7 @@ import {
   fetchRepoCommits,
 } from "./github.js";
 
+import { fetchInsights } from "./insights.js";
 import { generateSummary } from "./ai.js";
 
 import {
@@ -113,8 +114,13 @@ export async function refreshCache(username) {
     console.log("Debug weekly count:", debugProfile.weekly_commits.length);
     const profile = getFullProfile(realUsername);
 
-    if (profile && profile.stats.total_commits > 0) {
-      const aiResult = await generateSummary(profile);
+    const { stats } = await fetchInsights(realUsername);
+
+    if (profile && stats.total > 0) {
+      const aiResult = await generateSummary({
+        ...profile,
+        stats: { total_commits: stats.total, current_streak: stats.current, longest_streak: stats.longest },
+      });
 
       upsertAiSummary(
         userId,

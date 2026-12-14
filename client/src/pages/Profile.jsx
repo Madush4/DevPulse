@@ -8,12 +8,46 @@ import StatCard from "../components/profile/StatCard";
 import NotFound from "../components/ui/NotFound";
 import ErrorMessage from "../components/ui/ErrorMessage";
 import TopRepos from "../components/profile/TopRepos";
-import AiSummaryCard from "../components/profile/AiSummaryCard";
+import ExportCv from "../components/profile/ExportCv";
+import { Heatmap, Languages } from "../components/charts/Charts";
+import { useInsights } from "../hooks/useGithub";
+import Overview, { headline } from "../components/profile/Overview";
+import { refreshProfile } from "../api/client";
+
+function Report({ data, insights }) {
+  const { stats, languages, repos, weeks } = insights;
+  const cv = {
+    ...data,
+    repos,
+    stats: { total_commits: stats.total, current_streak: stats.current, longest_streak: stats.longest },
+    ai: { ...data.ai, summary_text: headline(insights) },
+  };
+  return (
+    <>
+      <div className="flex justify-end"><ExportCv data={cv} languages={languages} /></div>
+      <Overview insights={insights} ai={data.ai} />
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+        <StatCard label="Contributions" value={stats.total} sub="past year" />
+        <StatCard label="Active days" value={stats.activeDays} sub="past year" />
+        <StatCard label="Current streak" value={`${stats.current}d`} sub={stats.lastActive ? `last active ${stats.lastActive}` : "no recent activity"} />
+        <StatCard label="Longest streak" value={`${stats.longest}d`} sub="past year" />
+      </div>
+      <TopRepos repos={repos} />
+      <Heatmap weeks={weeks} total={stats.total} />
+      <Languages items={languages} />
+    </>
+  );
+}
 
 function Profile() {
   const { username } = useParams();
+
+  const { data, loading, error } = useProfile(username);
+  const insights = useInsights(username);
+
   const { data, loading, error, refreshing, reLoadProfile } =
     useProfile(username);
+
 
   if (loading) {
     return <Spinner username={username} />;
@@ -29,20 +63,29 @@ function Profile() {
     return <ErrorMessage error={error} username={username} />;
   }
 
-  console.log("Profile page user location:", data.user.location);
+  const refresh = () => refreshProfile(username).then(() => window.location.reload()).catch((e) => console.error(e));
 
   return (
-    <div className="min-h-screen bg-slate-800">
+    <div className="min-h-screen bg-canvas text-white">
       <Navbar
 
         showSync={true}
         cachedAt={data.user.cached_at}
+
+        onRefresh={refresh}
+
         onRefresh={() => reLoadProfile()}
         refreshing={refreshing}
+
       />
 
       <main className="mx-auto max-w-6xl space-y-6 px-6 py-8">
         <ProfileHeader user={data.user} />
+
+        {insights.data ? <Report data={data} insights={insights.data} /> : (
+          <p className="text-gray-400">{insights.error || "Loading GitHub activity…"}</p>
+        )}
+
         <AiSummaryCard ai={data.ai} />
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
@@ -72,6 +115,7 @@ function Profile() {
         </div>
 
         <TopRepos repos={data.repos} />
+
       </main>
 
       <Footer />

@@ -5,6 +5,7 @@ import db from "./db/connection.js";
 import cors from "cors";
 
 import profileRoutes from "./routes/profile.js";
+import insightsRoutes from "./routes/insights.js";
 import cacheRoutes from "./routes/cache.js";
 
 
@@ -24,6 +25,7 @@ app.get("/health",(req, res) => {
 });
 
 app.use("/api/profile", profileRoutes);
+app.use("/api/insights", insightsRoutes);
 app.use("/api/cache", cacheRoutes);
 app.use((req, res) => {
   res.status(404).json({ error: `Route ${req.url} not found.` });

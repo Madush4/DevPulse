@@ -15,14 +15,14 @@ function ProfileHeader({ user }) {
   return (
     <section
       className="  border border-white/10 bg-linear-to-r 
-           from-slate-900 to-slate-800/50 p-8 rounded-xl mx-4 mt-4"
+           from-surface to-canvas p-8 rounded-xl"
     >
-      <div className="h-0.5 w-16 bg-blue-500 rounded-full mb-6" />
+      <div className="h-0.5 w-16 bg-emerald-500 text-canvas rounded-full mb-6" />
       <div className="flex flex-row gap-5 md:flex-row md:items-center ">
         <div
           className="flex h-24 w-24 items-center justify-center rounded-full 
-           bg-blue-600/20 text-3xl font-bold text-blue-300 
-           ring-2 ring-blue-500/30 shadow-lg shadow-blue-500/10 shrink-0"
+           bg-emerald-600/20 text-3xl font-bold text-emerald-300 
+           ring-2 ring-emerald-500/30 shadow-lg shadow-emerald-500/10 shrink-0"
         >
           {initials}
         </div>
@@ -34,7 +34,7 @@ function ProfileHeader({ user }) {
           <a
             href={`https://github.com/${user.github_username}`}
             target="_blank"
-            className="text-xs text-blue-400 hover:text-blue-300 transition-colors mt-1 inline-block"
+            className="text-xs text-emerald-400 hover:text-emerald-300 transition-colors mt-1 inline-block"
           >
             View on GitHub →
           </a>
@@ -44,17 +44,17 @@ function ProfileHeader({ user }) {
           <div className="flex flex-wrap text-xs text-gray-300 mt-3 gap-4">
             {user.location && (
               <span className="rounded-full bg-white/10 px-3 py-1 flex gap-1 items-center">
-                <FaMapMarkerAlt size={10} className="text-blue-400" />
+                <FaMapMarkerAlt size={10} className="text-emerald-400" />
                 {user.location}
               </span>
             )}
             <span className="rounded-full bg-white/10 px-3 py-1 flex gap-1 items-center">
-              <FaUsers size={10} className="text-blue-400" />
+              <FaUsers size={10} className="text-emerald-400" />
               {user.followers} followers
             </span>
 
             <span className="rounded-full bg-white/10 px-3 py-1 flex gap-1 items-center">
-              <FaBook size={10} className="text-blue-400" />
+              <FaBook size={10} className="text-emerald-400" />
               {user.public_repos} repos
             </span>
           </div>
